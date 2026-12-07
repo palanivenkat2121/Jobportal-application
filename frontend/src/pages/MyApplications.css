@@ -1,0 +1,109 @@
+
+.applications-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.applications-container h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.application-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.application-card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.application-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.application-card p {
+    font-size: 15px;
+    margin: 10px 0;
+    color: #444;
+}
+
+.application-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background-color: #fff3cd;
+    color: #856404;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+
+/* My Applications Responsive Design */
+
+/* Tablet screens */
+@media (max-width: 768px) {
+    .applications-container {
+        margin: 30px auto;
+        padding: 18px;
+    }
+
+    .applications-container h1 {
+        font-size: 26px;
+    }
+
+    .application-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .applications-container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .applications-container h1 {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .application-card {
+        padding: 16px;
+        margin-bottom: 15px;
+        border-radius: 9px;
+    }
+
+    .application-card h2 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .application-card h3 {
+        font-size: 14px;
+    }
+
+    .application-card p {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .application-status {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
+

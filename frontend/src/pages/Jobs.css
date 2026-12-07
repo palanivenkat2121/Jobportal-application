@@ -1,0 +1,158 @@
+
+.jobs-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.jobs-container h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+}
+
+.jobs-search {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.jobs-search input {
+    padding: 12px;
+    width: 280px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+.jobs-search button,
+.jobs-card button {
+    padding: 12px 22px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.jobs-card {
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.jobs-card h2 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.jobs-card p {
+    margin-bottom: 10px;
+}
+
+.jobs-card a {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.jobs-card a:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* Jobs Page Responsive Design */
+
+/* Tablet screens */
+@media (max-width: 768px) {
+    .jobs-container {
+        margin: 35px auto;
+        padding: 18px;
+    }
+
+    .jobs-container h1 {
+        font-size: 26px;
+    }
+
+    .jobs-search {
+        gap: 10px;
+    }
+
+    .jobs-search input {
+        width: 240px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .jobs-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .jobs-container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .jobs-container h1 {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .jobs-search {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .jobs-search input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    .jobs-search button {
+        width: 100%;
+    }
+
+    .jobs-list {
+        gap: 15px;
+    }
+
+    .jobs-card {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .jobs-card h2 {
+        font-size: 19px;
+    }
+
+    .jobs-card p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .jobs-card a {
+        display: block;
+        text-align: center;
+        box-sizing: border-box;
+        width: 100%;
+    }
+}
+

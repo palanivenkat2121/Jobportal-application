@@ -1,0 +1,133 @@
+.profile-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-email {
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-label {
+    font-weight: bold;
+}
+
+.profile-input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.profile-button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.profile-button:hover {
+    background-color: #1d4ed8;
+}
+
+.success-message {
+    color: green;
+    margin-top: 15px;
+}
+
+.error-message {
+    color: red;
+    margin-top: 15px;
+}
+
+
+/* Profile Page Responsive Design */
+
+/* Tablet screens */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 30px 18px;
+    }
+
+    .profile-card {
+        max-width: 420px;
+        padding: 28px;
+    }
+
+    .profile-title {
+        font-size: 26px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .profile-container {
+        padding: 20px 12px;
+    }
+
+    .profile-card {
+        padding: 20px 16px;
+        border-radius: 9px;
+    }
+
+    .profile-title {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .profile-email {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-form {
+        gap: 10px;
+    }
+
+    .profile-label {
+        font-size: 14px;
+    }
+
+    .profile-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .profile-button {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .success-message,
+    .error-message {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+}

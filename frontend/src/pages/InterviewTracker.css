@@ -1,0 +1,183 @@
+
+.interview-container {
+    padding: 40px 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.interview-title {
+    text-align: center;
+    font-size: 30px;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.interview-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.interview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.interview-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #2563eb;
+    transition: transform 0.2s ease;
+}
+
+.interview-card:hover {
+    transform: translateY(-4px);
+}
+
+.interview-card h3 {
+    color: #1e293b;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.interview-status {
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-completed {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-scheduled {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Dropdown styling */
+.interview-card select {
+    margin-top: 12px;
+    padding: 9px 12px;
+    width: 160px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    color: #334155;
+    cursor: pointer;
+    outline: none;
+}
+
+.interview-card select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Responsive design */
+@media (max-width: 650px) {
+    .interview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interview-container {
+        padding: 25px 15px;
+    }
+}
+
+
+/* Tablet Responsive Design */
+@media (max-width: 768px) {
+    .interview-container {
+        padding: 30px 20px;
+    }
+
+    .interview-title {
+        font-size: 27px;
+    }
+
+    .interview-subtitle {
+        font-size: 15px;
+        margin-bottom: 28px;
+    }
+
+    .interview-grid {
+        gap: 18px;
+    }
+
+    .interview-card {
+        padding: 22px;
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 480px) {
+    .interview-container {
+        padding: 20px 12px;
+    }
+
+    .interview-title {
+        font-size: 23px;
+    }
+
+    .interview-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 22px;
+    }
+
+    .interview-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .interview-card {
+        padding: 18px 15px;
+    }
+
+    .interview-card h3 {
+        font-size: 17px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .interview-status {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    .interview-card select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+    }
+}
