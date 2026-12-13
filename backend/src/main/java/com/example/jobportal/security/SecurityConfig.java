@@ -109,6 +109,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/api/application/*/status").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/application/all").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/application/*/resume").hasRole("ADMIN")
 
                         .anyRequest().authenticated()
                 )

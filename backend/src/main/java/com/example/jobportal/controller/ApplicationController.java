@@ -1,4 +1,10 @@
 package com.example.jobportal.controller;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpHeaders;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
 import com.example.jobportal.dto.ApplicationResponse;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -8,6 +14,7 @@ import com.example.jobportal.service.ApplicationService;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.example.jobportal.dto.ApplicationListResponse;
 import java.util.List;
+
 import com.example.jobportal.dto.AdminApplicationResponse;
 import com.example.jobportal.dto.UpdateApplicationStatusRequest;
 import jakarta.validation.Valid;
@@ -42,6 +49,24 @@ public class ApplicationController {
             @Valid @RequestBody UpdateApplicationStatusRequest request) {
 
         applicationService.updateApplicationStatus(applicationId, request);
+    }
+
+    @GetMapping("/{applicationId}/resume")
+    public ResponseEntity<byte[]> getApplicantResume(
+            @PathVariable Long applicationId) throws IOException {
+
+        Path resumePath =
+                applicationService.getApplicantResume(applicationId);
+
+        byte[] resume = Files.readAllBytes(resumePath);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\"resume.pdf\""
+                )
+                .body(resume);
     }
 
 }

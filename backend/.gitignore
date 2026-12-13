@@ -1,33 +1,24 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+# IntelliJ
+.idea/
+**/.idea/
 *.iml
-*.ipr
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+# Java build files
+**/target/
 
-### VS Code ###
-.vscode/
+# Environment variables and local configuration
+**/.env
+**/.env.*
+!**/.env.example
+**/application.properties
+
+# Uploaded resumes and files
+/uploads/
+**/uploads/resumes/
+
+# React dependencies and build output
+**/node_modules/
+**/dist/
+
+# Logs
+*.log

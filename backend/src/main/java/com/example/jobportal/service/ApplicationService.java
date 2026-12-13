@@ -1,5 +1,6 @@
 package com.example.jobportal.service;
 import com.example.jobportal.model.Job;
+import java.nio.file.Path;
 import com.example.jobportal.model.Application;
 import com.example.jobportal.repository.ApplicationRepository;
 import com.example.jobportal.repository.Jobrepo;
@@ -25,12 +26,15 @@ public class ApplicationService {
     private final ApplicationRepository applicationRepository;
     private final Jobrepo jobrepo;
     private final UserRepository userRepository;
+    private final ResumeService resumeService;
 
-    public ApplicationService(ApplicationRepository applicationRepository, Jobrepo jobrepo, UserRepository userRepository) {
+    public ApplicationService(ApplicationRepository applicationRepository, Jobrepo jobrepo, UserRepository userRepository, ResumeService resumeService) {
         this.applicationRepository = applicationRepository;
         this.jobrepo = jobrepo;
         this.userRepository = userRepository;
+        this.resumeService = resumeService;
     }
+
     @Transactional
     public ApplicationResponse applyForJob(Long jobId){
 
@@ -111,6 +115,7 @@ return new ApplicationResponse(
         applicationRepository.save(application);
     }
 
+
     @Transactional(readOnly = true)
     public List<AdminApplicationResponse> getAllApplications() {
 
@@ -124,8 +129,31 @@ return new ApplicationResponse(
                         application.getJob().getTitle(),
                         application.getJob().getCompanyName(),
                         application.getStatus(),
-                        application.getAppliedAt()
+                        application.getAppliedAt(),
+                        application.getUser().getResumePath() != null
+                                && !application.getUser().getResumePath().isBlank()
                 ))
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public Path getApplicantResume(Long applicationId) {
+
+        Application application = applicationRepository.findById(applicationId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Application not found"));
+
+        String resumePath = application.getUser().getResumePath();
+
+        if (resumePath == null || resumePath.isBlank()) {
+            throw new ResourceNotFoundException("Applicant has not uploaded a resume");
+        }
+
+        try {
+            return resumeService.getResume(resumePath);
+        } catch (IllegalArgumentException e) {
+            throw new ResourceNotFoundException("Resume not found");
+        }
+    }
+
 }

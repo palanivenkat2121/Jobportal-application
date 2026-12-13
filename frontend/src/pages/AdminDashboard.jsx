@@ -642,7 +642,8 @@ const handleStatusUpdate = async (applicationId, newStatus) => {
                             <th>Company</th>
                             <th>Current Status</th>
                            <th>Update Status</th>
-                            <th>Applied At</th>
+                             <th>Resume</th>
+                             <th>Applied At</th>
                         </tr>
                     </thead>
 
@@ -678,11 +679,67 @@ const handleStatusUpdate = async (applicationId, newStatus) => {
         <span> Updating...</span>
     )}
 </td>
-                                <td>
-                                    {new Date(
-                                        application.appliedAt
-                                    ).toLocaleString('en-IN')}
-                                </td>
+                              <td>
+    {application.hasResume ? (
+        <button
+            type="button"
+            onClick={async () => {
+                const newTab = window.open('', '_blank');
+
+                if (!newTab) {
+                    alert('Please allow pop-ups to view the resume.');
+                    return;
+                }
+
+                try {
+                    const token = localStorage.getItem('token');
+
+                    if (!token) {
+                        throw new Error('Please login as ADMIN first.');
+                    }
+
+                    const response = await fetch(
+                        `http://localhost:8080/api/application/${application.id}/resume`,
+                        {
+                            method: 'GET',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Failed to open resume.');
+                    }
+
+                    const blob = await response.blob();
+                    const resumeUrl = window.URL.createObjectURL(blob);
+
+                    newTab.location.href = resumeUrl;
+
+                    setTimeout(() => {
+                        window.URL.revokeObjectURL(resumeUrl);
+                    }, 60000);
+
+                } catch (err) {
+                    newTab.close();
+                    alert(err.message);
+                }
+            }}
+        >
+            View Resume
+        </button>
+    ) : (
+        <span>No Resume</span>
+    )}
+</td>
+
+<td>
+    {new Date(
+        application.appliedAt
+    ).toLocaleString('en-IN')}
+</td>
+
                             </tr>
                         ))}
                     </tbody>
