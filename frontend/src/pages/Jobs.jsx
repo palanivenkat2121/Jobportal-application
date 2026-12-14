@@ -132,7 +132,7 @@ function Jobs() {
                         <p>Location: {job.location}</p>
 
                         <p>
-                            Salary: ₹{Number(job.salary).toLocaleString('en-IN')}
+                            Salary: {Number(job.salary).toLocaleString('en-IN')} LPA
                         </p>
 
                         <p>Job Type: {job.jobType}</p>

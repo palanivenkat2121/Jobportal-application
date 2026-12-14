@@ -499,7 +499,7 @@ const handleStatusUpdate = async (applicationId, newStatus) => {
         <input
             type="number"
             name="salary"
-            placeholder="Salary"
+            placeholder="Salary LPA "
             min="0"
             step="0.01"
             value={formData.salary}
@@ -771,7 +771,7 @@ const handleStatusUpdate = async (applicationId, newStatus) => {
 
                         <p>Location: {job.location}</p>
 
-                        <p>Salary: ₹{Number(job.salary).toLocaleString('en-IN')}</p>
+                        <p>Salary: {Number(job.salary).toLocaleString('en-IN')} LPA</p>
 
                         <p>Job Type: {job.jobType}</p>
 
